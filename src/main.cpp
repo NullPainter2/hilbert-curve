@@ -5,9 +5,19 @@
 //#include <vector>
 #include <assert.h>
 
+#include "hilbert.h"
+
+/*
 #define assert2(value, cond) \
         if(!(cond)) { \
             printf( "for %d: ", value ); \
+            assert(cond); \
+        }
+*/
+
+#define assert3(value1, value2, cond) \
+        if(!(cond)) { \
+            printf( "\nfor (%d, %d): ", value1, value2 ); \
             assert(cond); \
         }
 
@@ -86,6 +96,7 @@ int h88( int x, int y )
     return -1;
 }
 
+// First version which worked, keep it for regresion testing and move improved versions to hilbert()
 int hnn( int x, int y, int n )
 {
     if( n <= 2 )
@@ -128,10 +139,9 @@ int hnn( int x, int y, int n )
     return -1;    
 }
 
+
 int main( int argc, char **argv )
 {
-    // x,y
- 
     printf( "x,y: bottom row in 4x4 hilbert\n" );
     for(int y=0;y<2;y++)
     {
@@ -189,12 +199,10 @@ int main( int argc, char **argv )
                 int x2 = x - 2;
                 printf("%d", 12 + h22(1-y,1-x2));
             }
-            // bottom left
             if( isBottom && isLeft ) {
                 int y2 = y - 2;
                 printf("%d", 4 + h22(x,y2));
             }
-            // bottom right
             if( isBottom && isRight ) {
                 int x2 = x - 2;
                 int y2 = y - 2;
@@ -231,7 +239,8 @@ int main( int argc, char **argv )
     {
         for(int x=0;x<8;x++)
         {
-            printf("%d ", hnn(x,y,8));
+            assert3(x,y,hnn(x,y,8) == hilbert(x,y,8));
+            printf("%d ", hilbert(x,y,8));
         }
         printf("\n");
     }
@@ -241,7 +250,8 @@ int main( int argc, char **argv )
     {
         for(int x=0;x<4;x++)
         {
-            printf("%d ", hnn(x,y,4));
+            assert3(x,y,hnn(x,y,4) == hilbert(x,y,4));
+            printf("%d ", hilbert(x,y,4));
         }
         printf("\n");
     }
