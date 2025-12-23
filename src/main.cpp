@@ -7,13 +7,11 @@
 
 #include "hilbert.h"
 
-/*
 #define assert2(value, cond) \
         if(!(cond)) { \
             printf( "for %d: ", value ); \
             assert(cond); \
         }
-*/
 
 #define assert3(value1, value2, cond) \
         if(!(cond)) { \
@@ -142,6 +140,23 @@ int hnn( int x, int y, int n )
 
 int main( int argc, char **argv )
 {
+
+    //
+    // TESTS:
+    //
+    
+    assert(_is_power_of_2(1));
+    assert(_is_power_of_2(2));
+    assert(_is_power_of_2(64));
+    assert(_is_power_of_2(256));
+    assert(!_is_power_of_2(255));
+    assert(!_is_power_of_2(-1));
+    assert(!_is_power_of_2(137));
+    assert(!_is_power_of_2(3));
+
+    //
+    // Hilbert
+    //
     printf( "x,y: bottom row in 4x4 hilbert\n" );
     for(int y=0;y<2;y++)
     {
@@ -182,7 +197,7 @@ int main( int argc, char **argv )
         printf("\n");
     }
     
-    printf( "Let's try hilbert for 4x4\n" );
+    printf( "\nLet's try hilbert for 4x4\n" );
     for(int y=0;y<4;y++)
     {
         for(int x=0;x<4;x++)
@@ -214,7 +229,7 @@ int main( int argc, char **argv )
         printf( "\n" );
     }
 
-    printf( "Let's pull it into function as we did before\n" );
+    printf( "\nLet's pull it into function as we did before\n" );
     for(int y=0;y<4;y++)
     {
         for(int x=0;x<4;x++)
@@ -224,7 +239,7 @@ int main( int argc, char **argv )
         printf("\n");
     }
    
-    printf( "Hilbert 8x8 ...\n" );
+    printf( "\nHilbert 8x8 ...\n" );
     for(int y=0;y<8;y++)
     {
         for(int x=0;x<8;x++)
@@ -234,7 +249,7 @@ int main( int argc, char **argv )
         printf("\n");
     }
 
-    printf( "Hilbert 8x8 using recursion ...\n" );
+    printf( "\nHilbert 8x8 using recursion ...\n" );
     for(int y=0;y<8;y++)
     {
         for(int x=0;x<8;x++)
@@ -245,7 +260,7 @@ int main( int argc, char **argv )
         printf("\n");
     }
 
-    printf( "Hilbert 4x4 using recursion ...\n" );
+    printf( "\nHilbert 4x4 using recursion ...\n" );
     for(int y=0;y<4;y++)
     {
         for(int x=0;x<4;x++)
@@ -255,6 +270,7 @@ int main( int argc, char **argv )
         }
         printf("\n");
     }
-
+    
+    
     return 0;
 }

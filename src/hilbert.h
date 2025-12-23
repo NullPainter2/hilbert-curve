@@ -2,32 +2,42 @@
 
 #include <assert.h>
 
-// handy for debugging on command line
-#define assert2(value, cond) \
+// handy for debugging on command line as it prints the wrong value too
+#define hilbert_assert2(value, cond) \
         if(!(cond)) { \
             printf( "\nfor %d: ", value ); \
+            fflush( stdout ); \
             assert(cond); \
         }
-        
-int hilbert22( int x, int y )
+
+int hilbert_2x2( int x, int y )
 {
-    assert2(x,x>=0 && x <=1);
-    assert2(y,y>=0 && y <=1);
+    hilbert_assert2(x,x>=0 && x <=1);
+    hilbert_assert2(y,y>=0 && y <=1);
     int mm[] = {0,3,1,2};
     return mm[ y * 2 + x ];
 }      
 
+int _is_power_of_2( int x )
+{
+  if( x < 0 ) return false;
+  int result = ( x & ~( x - 1 )) == x;
+  return result;      
+}
+
 int hilbert( int x, int y, int n )
 {
+    hilbert_assert2(n,_is_power_of_2( n ));
+    
     if( n <= 2 )
     {
-        return hilbert22( x, y );
+        return hilbert_2x2( x, y );
     }
 
     int N = n;
 
-    assert2(x,x>=0 && x <N);
-    assert2(y,y>=0 && y <N);
+    hilbert_assert2(x,x>=0 && x <N);
+    hilbert_assert2(y,y>=0 && y <N);
 
     int isLeft = x < (N/2); 
     int isRight = !isLeft;
@@ -48,7 +58,6 @@ int hilbert( int x, int y, int n )
         return( count/4 + hilbert(x,y2,(N/2)));
     }
     if( isBottom && isRight ) {
-        
         int x2 = x - (N/2);
         int y2 = y - (N/2);
         return( count/4*2 + hilbert(x2,y2,(N/2)));
