@@ -145,14 +145,14 @@ int main( int argc, char **argv )
     // TESTS:
     //
     
-    assert(_is_power_of_2(1));
-    assert(_is_power_of_2(2));
-    assert(_is_power_of_2(64));
-    assert(_is_power_of_2(256));
-    assert(!_is_power_of_2(255));
-    assert(!_is_power_of_2(-1));
-    assert(!_is_power_of_2(137));
-    assert(!_is_power_of_2(3));
+    assert(hilbert_is_power_of_2(1));
+    assert(hilbert_is_power_of_2(2));
+    assert(hilbert_is_power_of_2(64));
+    assert(hilbert_is_power_of_2(256));
+    assert(!hilbert_is_power_of_2(255));
+    assert(!hilbert_is_power_of_2(-1));
+    assert(!hilbert_is_power_of_2(137));
+    assert(!hilbert_is_power_of_2(3));
 
     //
     // Hilbert

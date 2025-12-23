@@ -18,7 +18,7 @@ int hilbert_2x2( int x, int y )
     return mm[ y * 2 + x ];
 }      
 
-int _is_power_of_2( int x )
+int hilbert_is_power_of_2( int x )
 {
   if( x < 0 ) return false;
   int result = ( x & ~( x - 1 )) == x;
@@ -27,7 +27,7 @@ int _is_power_of_2( int x )
 
 int hilbert( int x, int y, int n )
 {
-    hilbert_assert2(n,_is_power_of_2( n ));
+    hilbert_assert2(n,hilbert_is_power_of_2( n ));
     
     if( n <= 2 )
     {
